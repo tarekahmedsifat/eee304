@@ -1,0 +1,91 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Sun Mar  8 13:02:41 2026
+| Host         : DESKTOP-EFBS265 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file XADCdemo_control_sets_placed.rpt
+| Design       : XADCdemo
+| Device       : xc7a100t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    13 |
+|    Minimum number of control sets                        |    13 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    50 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    13 |
+| >= 0 to < 4        |     4 |
+| >= 4 to < 6        |     1 |
+| >= 6 to < 8        |     2 |
+| >= 8 to < 10       |     0 |
+| >= 10 to < 12      |     1 |
+| >= 12 to < 14      |     1 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     4 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              11 |            6 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |              49 |           17 |
+| Yes          | No                    | No                     |              34 |           15 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |              40 |           21 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------------+----------------------+-----------------------+------------------+----------------+--------------+
+|     Clock Signal     |     Enable Signal    |    Set/Reset Signal   | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------------+----------------------+-----------------------+------------------+----------------+--------------+
+|  CLK100MHZ_IBUF_BUFG |                      |                       |                1 |              1 |         1.00 |
+|  u_seg/sclk          |                      | u_seg/an[7]_i_1_n_0   |                1 |              1 |         1.00 |
+|  u_seg/sclk          |                      | u_seg/Q[0]            |                2 |              2 |         1.00 |
+|  u_seg/sclk          |                      | u_seg/Q[2]            |                1 |              2 |         2.00 |
+|  u_seg/sclk          |                      | u_seg/Q[1]            |                2 |              4 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | u_xadc/drdy_out      | u_led/led[7]_i_1_n_0  |                2 |              7 |         3.50 |
+|  CLK100MHZ_IBUF_BUFG | u_xadc/drdy_out      | u_led/led[15]_i_1_n_0 |                1 |              7 |         7.00 |
+|  u_seg/sclk          |                      |                       |                5 |             10 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | u_xadc/drdy_out      |                       |                5 |             13 |         2.60 |
+|  CLK100MHZ_IBUF_BUFG |                      | u_seg/p_0_in          |                5 |             16 |         3.20 |
+|  CLK100MHZ_IBUF_BUFG | u_calc/val           |                       |               10 |             21 |         2.10 |
+|  CLK100MHZ_IBUF_BUFG |                      | u_calc/d0[3]_i_2_n_0  |                6 |             24 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | u_calc/d0[3]_i_2_n_0 | u_calc/d0[3]_i_1_n_0  |               18 |             26 |         1.44 |
++----------------------+----------------------+-----------------------+------------------+----------------+--------------+
+
+

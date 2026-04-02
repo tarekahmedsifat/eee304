@@ -1,0 +1,26 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Thu Apr  2 09:35:44 2026
+# Process ID         : 7544
+# Current directory  : C:/Users/EMAM MAHADI/Desktop/xadc_voltage_monitor
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent16308 C:\Users\EMAM MAHADI\Desktop\xadc_voltage_monitor\xadc_voltage_monitor.xpr
+# Log file           : C:/Users/EMAM MAHADI/Desktop/xadc_voltage_monitor/vivado.log
+# Journal file       : C:/Users/EMAM MAHADI/Desktop/xadc_voltage_monitor\vivado.jou
+# Running On         : DESKTOP-BIH369M
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 5700U with Radeon Graphics         
+# CPU Frequency      : 1797 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 14870 MB
+# Swap memory        : 7784 MB
+# Total Virtual      : 22655 MB
+# Available Virtual  : 11550 MB
+#-----------------------------------------------------------
+sstart_guiopen_project {C:/Users/EMAM MAHADI/Desktop/xadc_voltage_monitor/xadc_voltage_monitor.xpr}
+update_compile_order -fileset sources_1
+report_ip_status -name ip_status 

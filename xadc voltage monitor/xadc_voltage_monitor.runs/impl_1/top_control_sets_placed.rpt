@@ -1,0 +1,733 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Wed Apr  1 15:57:44 2026
+| Host         : DESKTOP-EFBS265 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file top_control_sets_placed.rpt
+| Design       : top
+| Device       : xc7a100t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |   655 |
+|    Minimum number of control sets                        |   655 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |  2623 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |   655 |
+| >= 0 to < 4        |     4 |
+| >= 4 to < 6        |     2 |
+| >= 6 to < 8        |     1 |
+| >= 8 to < 10       |     1 |
+| >= 10 to < 12      |     2 |
+| >= 12 to < 14      |   640 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     5 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              36 |           21 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |              75 |           32 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |            7722 |         2743 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------------+---------------------------+---------------------------+------------------+----------------+--------------+
+|     Clock Signal     |       Enable Signal       |      Set/Reset Signal     | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------------+---------------------------+---------------------------+------------------+----------------+--------------+
+|  pclk_BUFG           |                           | pll_inst/SR[0]            |                1 |              1 |         1.00 |
+|  pclk_BUFG           |                           | renderer/vga_b[3]_i_1_n_0 |                1 |              1 |         1.00 |
+|  pclk_BUFG           |                           | sync_inst/hc_reg[2]_3[0]  |                1 |              1 |         1.00 |
+|  pclk_BUFG           |                           | pll_inst/mmcm_inst_0[0]   |                2 |              2 |         1.00 |
+|  pclk_BUFG           |                           | renderer/vga_r[3]_i_1_n_0 |                2 |              4 |         2.00 |
+|  pclk_BUFG           |                           | pll_inst/SR[1]            |                3 |              5 |         1.67 |
+|  pclk_BUFG           |                           | sync_inst/hc_reg[9]_2     |                2 |              6 |         3.00 |
+|  pclk_BUFG           |                           | wbuf/SS[0]                |                4 |              8 |         2.00 |
+|  pclk_BUFG           | sync_inst/vc              | pll_inst/mmcm_inst_0[0]   |                4 |             10 |         2.50 |
+|  pclk_BUFG           |                           | sync_inst/hc[9]_i_1_n_0   |                6 |             10 |         1.67 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[341][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[201][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[1][11]_i_1_n_0   | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[202][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[203][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[278][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[26][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[282][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[287][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[269][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[265][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[279][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[286][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[27][11]_i_1_n_0  | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[289][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[264][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[28][11]_i_1_n_0  | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[263][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[280][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[277][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[270][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[274][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[266][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[281][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[284][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[288][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[290][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[276][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[283][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[285][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[267][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[268][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[275][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[272][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[273][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[271][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[304][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[293][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[308][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[311][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[305][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[294][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[310][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[292][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[29][11]_i_1_n_0  | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[302][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[312][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[297][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[303][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[2][11]_i_1_n_0   | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[30][11]_i_1_n_0  | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[316][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[317][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[313][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[291][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[296][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[299][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[295][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[300][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[306][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[314][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[301][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[307][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[315][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[309][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[298][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[325][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[319][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[332][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[338][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[333][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[374][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[324][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[320][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[328][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[329][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[330][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[343][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[323][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[345][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[331][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[342][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[318][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[337][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[339][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[32][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[327][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[322][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[340][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[321][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[334][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[336][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[344][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[335][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[326][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[31][11]_i_1_n_0  | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[33][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[363][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[364][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[366][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[369][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[362][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[371][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[365][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[370][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[359][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[367][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[372][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[355][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[347][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[353][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[368][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[356][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[350][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[36][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[349][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[352][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[358][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[346][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[35][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[360][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[348][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[34][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[357][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[351][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[354][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[361][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[384][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[385][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[375][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[373][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[376][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[388][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[390][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[392][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[393][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[380][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[394][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[386][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[383][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[378][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[38][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[395][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[396][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[397][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[389][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[398][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[399][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[391][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[387][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[39][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[3][11]_i_1_n_0   | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[204][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[377][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[382][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[37][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[381][11]_i_1_n_0 | wbuf/CPU_RESETN           |                9 |             12 |         1.33 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[379][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[40][11]_i_1_n_0  | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[41][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[402][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[417][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[420][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[423][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[400][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[425][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[413][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[404][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[422][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[426][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[427][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[416][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[406][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[408][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[418][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[421][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[424][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[415][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[428][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[419][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[401][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[405][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[407][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[410][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[414][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[412][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[411][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[403][11]_i_1_n_0 | wbuf/CPU_RESETN           |                9 |             12 |         1.33 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[409][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[436][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[440][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[431][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[446][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[449][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[443][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[435][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[445][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[438][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[450][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[453][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[454][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[432][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[42][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[439][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[451][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[434][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[43][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[448][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[442][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[447][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[433][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[452][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[455][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[429][11]_i_1_n_0 | wbuf/CPU_RESETN           |               10 |             12 |         1.20 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[437][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[441][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[44][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[444][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[430][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[470][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[479][11]_i_1_n_0 | wbuf/CPU_RESETN           |               10 |             12 |         1.20 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[482][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[461][11]_i_1_n_0 | wbuf/CPU_RESETN           |                9 |             12 |         1.33 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[480][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[483][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[458][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[459][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[460][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[462][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[468][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[474][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[478][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[47][11]_i_1_n_0  | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[475][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[469][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[464][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[467][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[45][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[463][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[457][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[46][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[472][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[473][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[476][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[477][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[481][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[465][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[456][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[466][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[471][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[492][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[490][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[496][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[489][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[497][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[500][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[501][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[502][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[486][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[4][11]_i_1_n_0   | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[506][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[494][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[507][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[484][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[504][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[508][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[505][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[503][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[509][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[491][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[498][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[487][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[495][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[50][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[49][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[499][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[485][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[493][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[488][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[48][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[521][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[518][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[526][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[530][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[532][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[513][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[517][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[522][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[514][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[523][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[527][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[512][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[51][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[52][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[520][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[535][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[536][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[528][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[533][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[537][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[516][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[538][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[525][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[534][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[511][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[510][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[531][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[515][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[524][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[519][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[529][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[558][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[555][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[559][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[55][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[550][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[560][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[562][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[545][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[564][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[547][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[554][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[549][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[543][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[565][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[551][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[561][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[557][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[540][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[542][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[53][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[553][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[544][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[54][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[563][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[539][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[552][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[541][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[546][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[548][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[556][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[577][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[581][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[575][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[573][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[58][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[590][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[585][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[591][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[57][11]_i_1_n_0  | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[56][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[592][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[583][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[580][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[570][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[584][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[586][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[566][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[568][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[571][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[588][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[569][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[574][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[578][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[572][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[587][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[589][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[582][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[567][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[593][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[576][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[579][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[610][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[612][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[613][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[601][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[615][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[60][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[616][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[596][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[606][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[614][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[618][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[61][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[594][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[603][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[600][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[5][11]_i_1_n_0   | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[604][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[605][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[607][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[611][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[59][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[617][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[619][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[597][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[608][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[602][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[609][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[598][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[595][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[599][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[628][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[639][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[63][11]_i_1_n_0  | wbuf/CPU_RESETN           |               10 |             12 |         1.20 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[64][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[66][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[67][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[637][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[68][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[65][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[623][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[631][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[630][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[636][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[6][11]_i_1_n_0   | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[70][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[71][11]_i_1_n_0  | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[627][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[638][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[62][11]_i_1_n_0  | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[69][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[635][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[633][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[632][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[625][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[634][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[624][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[629][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[620][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[621][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[626][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[622][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[80][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[82][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[74][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[90][11]_i_1_n_0  | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[92][11]_i_1_n_0  | wbuf/CPU_RESETN           |                9 |             12 |         1.33 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[76][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[93][11]_i_1_n_0  | wbuf/CPU_RESETN           |                9 |             12 |         1.33 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[81][11]_i_1_n_0  | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[94][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[89][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[96][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[97][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[75][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[83][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[7][11]_i_1_n_0   | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[98][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[91][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[85][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[88][11]_i_1_n_0  | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[73][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[77][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[78][11]_i_1_n_0  | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[79][11]_i_1_n_0  | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[95][11]_i_1_n_0  | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[8][11]_i_1_n_0   | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[87][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[84][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[72][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[86][11]_i_1_n_0  | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[99][11]_i_1_n_0  | wbuf/CPU_RESETN           |               10 |             12 |         1.20 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[9][11]_i_1_n_0   | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[228][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[230][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[212][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[215][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[22][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[213][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[231][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[216][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[218][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[232][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[20][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[233][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[235][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[211][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[21][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[219][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[227][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[229][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[209][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[210][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[222][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[223][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[225][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[234][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[214][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[220][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[217][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[221][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[224][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[226][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[239][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[255][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[243][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[238][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[246][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[257][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[25][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[245][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[258][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[260][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[259][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[252][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[261][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[240][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[236][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[24][11]_i_1_n_0  | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[248][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[254][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[256][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[262][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[250][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[249][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[251][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[23][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[244][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[253][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[237][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[241][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[242][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[247][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[100][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[112][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[111][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[115][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[110][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[104][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[10][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[117][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[119][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[106][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[114][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[108][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[109][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[116][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[118][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[103][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[105][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[107][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[101][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[102][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[0][11]_i_1_n_0   | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[113][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[131][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[135][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[123][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[126][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[137][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[140][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[125][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[13][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[12][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[130][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[136][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[142][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[128][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[120][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[124][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[121][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[139][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[134][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[129][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[138][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[143][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[141][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[144][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[127][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[122][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[11][11]_i_1_n_0  | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[132][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[133][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[166][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[150][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[167][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[15][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[169][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[16][11]_i_1_n_0  | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[164][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[162][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[148][11]_i_1_n_0 | wbuf/CPU_RESETN           |                9 |             12 |         1.33 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[159][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[163][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[171][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[170][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[172][11]_i_1_n_0 | wbuf/CPU_RESETN           |               10 |             12 |         1.20 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[149][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[147][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[152][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[145][11]_i_1_n_0 | wbuf/CPU_RESETN           |                9 |             12 |         1.33 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[156][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[14][11]_i_1_n_0  | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[160][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[157][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[158][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[161][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[168][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[146][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[151][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[165][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[154][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[155][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[153][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[192][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[193][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[194][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[183][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[195][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[196][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[197][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[198][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[199][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[176][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[177][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[19][11]_i_1_n_0  | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[182][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[173][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[17][11]_i_1_n_0  | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[174][11]_i_1_n_0 | wbuf/CPU_RESETN           |                8 |             12 |         1.50 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[180][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[184][11]_i_1_n_0 | wbuf/CPU_RESETN           |                3 |             12 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[186][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[188][11]_i_1_n_0 | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[181][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[185][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[189][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[178][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[179][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[191][11]_i_1_n_0 | wbuf/CPU_RESETN           |                9 |             12 |         1.33 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[175][11]_i_1_n_0 | wbuf/CPU_RESETN           |               12 |             12 |         1.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[18][11]_i_1_n_0  | wbuf/CPU_RESETN           |                2 |             12 |         6.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[187][11]_i_1_n_0 | wbuf/CPU_RESETN           |                4 |             12 |         3.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[190][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[205][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[208][11]_i_1_n_0 | wbuf/CPU_RESETN           |                5 |             12 |         2.40 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[206][11]_i_1_n_0 | wbuf/CPU_RESETN           |                7 |             12 |         1.71 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[200][11]_i_1_n_0 | wbuf/CPU_RESETN           |                6 |             12 |         2.00 |
+|  CLK100MHZ_IBUF_BUFG | wbuf/mem[207][11]_i_1_n_0 | wbuf/CPU_RESETN           |               11 |             12 |         1.09 |
+|  pclk_BUFG           |                           |                           |                9 |             16 |         1.78 |
+|  CLK100MHZ_IBUF_BUFG |                           | seg/digit_sel             |                5 |             17 |         3.40 |
+|  CLK100MHZ_IBUF_BUFG |                           |                           |               12 |             20 |         1.67 |
+|  CLK100MHZ_IBUF_BUFG |                           | counter[0]_i_1_n_0        |                5 |             20 |         4.00 |
+|  CLK100MHZ_IBUF_BUFG | sample_en_reg_n_0         | wbuf/CPU_RESETN           |               11 |             32 |         2.91 |
++----------------------+---------------------------+---------------------------+------------------+----------------+--------------+
+
+

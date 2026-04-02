@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Sun Mar  8 13:03:28 2026
+# Process ID         : 12752
+# Current directory  : E:/144-145/XADCdemo/XADCdemo.runs/impl_1
+# Command line       : vivado.exe -log XADCdemo.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source XADCdemo.tcl -notrace
+# Log file           : E:/144-145/XADCdemo/XADCdemo.runs/impl_1/XADCdemo.vdi
+# Journal file       : E:/144-145/XADCdemo/XADCdemo.runs/impl_1\vivado.jou
+# Running On         : DESKTOP-EFBS265
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13700
+# CPU Frequency      : 2112 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 24
+# Host memory        : 16853 MB
+# Swap memory        : 19327 MB
+# Total Virtual      : 36180 MB
+# Available Virtual  : 23662 MB
+#-----------------------------------------------------------
+source XADCdemo.tcl -notrace
